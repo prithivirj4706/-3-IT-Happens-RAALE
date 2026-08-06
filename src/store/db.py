@@ -151,14 +151,27 @@ def any_job_in_progress() -> str | None:
 def insert_model_version(version: int, training_job_id: str, promoted: bool,
                           feature_schema_version: int, metrics_path: str, model_path: str,
                           encoders_path: str) -> None:
+    # INSERT OR REPLACE, so a version number reused after the model-store files
+    # were cleared out-of-band (but the DB persisted) overwrites the stale row
+    # instead of raising a PRIMARY KEY conflict. next_version() already guards
+    # against reuse under normal operation; this is the belt-and-suspenders.
     with get_connection() as conn:
         conn.execute(
-            "INSERT INTO model_versions (version, training_job_id, created_at, promoted, "
+            "INSERT OR REPLACE INTO model_versions (version, training_job_id, created_at, promoted, "
             "promoted_at, feature_schema_version, metrics_path, model_path, encoders_path) "
             "VALUES (?,?,?,?,?,?,?,?,?)",
             (version, training_job_id, _now(), int(promoted), _now() if promoted else None,
              feature_schema_version, metrics_path, model_path, encoders_path),
         )
+
+
+def max_model_version() -> int:
+    """Highest version ever recorded in the DB (0 if none). Used by
+    manifest.next_version() so a new version never collides with a persisted
+    DB row even if the on-disk model store was cleared independently."""
+    with get_connection() as conn:
+        row = conn.execute("SELECT MAX(version) AS m FROM model_versions").fetchone()
+        return row["m"] or 0
 
 
 def list_model_versions() -> list[dict]:

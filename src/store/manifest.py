@@ -39,10 +39,20 @@ def _write_atomic(manifest: dict) -> None:
 
 
 def next_version() -> int:
+    """Next version number, guaranteed higher than anything recorded in either
+    the on-disk manifest OR the database. These can diverge if the model store
+    directory is cleared while the DB volume persists (or vice versa); taking
+    the max of both prevents a reused version number colliding with a stale
+    model_versions row. Imported lazily to avoid a store<->store import cycle."""
+    from src.store import db
+
     manifest = read()
-    if not manifest["versions"]:
-        return 1
-    return max(v["version"] for v in manifest["versions"]) + 1
+    manifest_max = max((v["version"] for v in manifest["versions"]), default=0)
+    try:
+        db_max = db.max_model_version()
+    except Exception:
+        db_max = 0
+    return max(manifest_max, db_max) + 1
 
 
 def register_version(version: int, training_job_id: str, promoted: bool,
