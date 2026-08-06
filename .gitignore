@@ -2,9 +2,11 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.venv-data/
 .env
 data/*
 !data/.gitignore
+!data/README.md
 models/*.joblib
 models/*.json
 !models/MANIFEST.json
