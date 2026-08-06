@@ -1,0 +1,46 @@
+# The `ui` service (docs/04-uiux-design-brief.md) is added in the UI build
+# phase (docs/06-implementation-plan.md Phase 2) — this backend delivery
+# stands up `api` alone, and its port is published to localhost so it is
+# independently reachable and curl-verifiable per handout Part 4 in the
+# meantime.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      SEED: "42"
+      SPLIT_SALT: "raale3-v1"
+      MIN_TRAIN_ROWS: "50"
+      MIN_ROC_AUC: "0.60"
+      MIN_PR_AUC_LIFT: "1.2"
+      OOV_MAX: "0.5"
+      MIN_NEIGHBOUR_SIM: "0.10"
+      ABSTAIN_BAND: "0.05"
+      PRECISION_FLOOR: "0.30"
+      NEIGHBOUR_K: "10"
+      THRESHOLD_MODE: "f1_max"
+      ENRICHMENT_ENABLED: "false"
+      TMDB_API_KEY: "${TMDB_API_KEY:-}"
+      CORS_ALLOW_ORIGIN: "http://localhost:8080"
+      DB_PATH: "/app/state/app.db"
+      MODEL_STORE_PATH: "/app/models"
+      DATA_PATH: "/app/data"
+      CACHE_PATH: "/app/cache"
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models
+      - api-state:/app/state
+      - api-cache:/app/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx,sys; sys.exit(0 if httpx.get('http://127.0.0.1:8000/health').status_code in (200,503) else 1)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  api-state:
+  api-cache:

@@ -157,12 +157,14 @@ TfidfVectorizer(
     ngram_range=(1, 1),
     min_df=2,
     sublinear_tf=True,
-    dtype=np.float32,
 )
 ```
 
 `min_df=2` drops hapax tokens, which are pure noise for neighbour search and are the bulk
-of the vocabulary. `float32` halves the index size for no measurable quality loss.
+of the vocabulary. `dtype` is left at the sklearn default (float64) rather than requested
+as `float32`: sklearn's TF-IDF diagonal multiplication upcasts float32 back to float64
+internally regardless (with a warning), so requesting it buys nothing but a spurious
+warning on every fit.
 
 **Index and retrieval.**
 

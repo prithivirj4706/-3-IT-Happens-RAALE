@@ -1,0 +1,32 @@
+# Single image serves the API and runs training on a background thread
+# inside the same process (docs/00-end-to-end-workflow.md Decision D-1) —
+# there is no separate training-only dependency (no xgboost/torch), so
+# requirements-train.txt is just requirements-serve.txt plus nothing.
+FROM python:3.12-slim
+
+# fixed before the interpreter starts — docs/02-trd.md §5.2 (reproducibility)
+ENV PYTHONHASHSEED=0 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1
+
+WORKDIR /app
+
+COPY requirements-serve.txt .
+RUN pip install --no-cache-dir -r requirements-serve.txt
+
+COPY src/ ./src/
+
+RUN groupadd --gid 1000 appuser \
+    && useradd --uid 1000 --gid appuser --shell /bin/false --create-home appuser \
+    && mkdir -p /app/models /app/state /app/cache /app/data \
+    && chown -R appuser:appuser /app
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+    CMD python -c "import httpx,sys; sys.exit(0 if httpx.get('http://127.0.0.1:8000/health').status_code in (200,503) else 1)"
+
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
