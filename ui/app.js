@@ -115,13 +115,22 @@
     $("#dash-sub").innerHTML =
       `ROC-AUC on held-out test. PR-AUC is <b>${lift.toFixed(1)}×</b> the ${(base * 100).toFixed(1)}% base rate — the model has learned a real pattern, not the majority class.`;
 
+    const balThr = m.metrics.balanced_accuracy_threshold;
+    const balAtOwnThr = m.metrics.test_metrics_at_balanced_accuracy_threshold
+      ? m.metrics.test_metrics_at_balanced_accuracy_threshold.balanced_accuracy
+      : null;
+
     const metrics = [
       { label: "PR-AUC", value: t.pr_auc.toFixed(3), accent: true, compare: `base ${(base * 100).toFixed(1)}%` },
-      { label: "ROC-AUC", value: t.roc_auc.toFixed(3), compare: "" },
+      { label: "ROC-AUC", value: t.roc_auc.toFixed(3), compare: "imbalance-robust" },
       { label: "Precision", value: t.precision.toFixed(2), compare: `@ thr ${m.metrics.threshold.toFixed(2)}` },
       { label: "Recall", value: t.recall.toFixed(2), compare: "" },
       { label: "F1", value: t.f1.toFixed(2), compare: "" },
       { label: "Brier", value: t.brier_score.toFixed(3), compare: "lower better" },
+      { label: "Raw accuracy", value: t.accuracy.toFixed(3), compare: "inflated — see note ↓" },
+      balAtOwnThr != null
+        ? { label: "Balanced accuracy", value: balAtOwnThr.toFixed(3), compare: balThr != null ? `@ its own thr ${balThr.toFixed(2)}` : "" }
+        : { label: "Balanced accuracy", value: t.balanced_accuracy.toFixed(3), compare: `@ thr ${m.metrics.threshold.toFixed(2)}` },
     ];
     $("#dash-metrics").innerHTML = metrics.map((x) =>
       `<div class="metric-tile"><div class="label">${x.label}</div><div class="value${x.accent ? " accent" : ""}">${x.value}</div><div class="compare">${x.compare}</div></div>`

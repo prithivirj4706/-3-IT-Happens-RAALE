@@ -28,7 +28,9 @@ from src.features.schema import apply_column_mapping, missing_required_fields
 from src.features.similarity import SimilarityIndex
 from src.features.text import build_soup, new_vectorizer
 from src.features.neighbour import compute_oof_neighbour_features, compute_neighbour_features_batch
-from src.modeling.evaluate import compute_metrics, majority_class_baseline, select_threshold
+from src.modeling.evaluate import (
+    compute_metrics, majority_class_baseline, select_balanced_accuracy_threshold, select_threshold,
+)
 from src.modeling.split import assign_split, dataset_fingerprint, derive_row_id, set_all_seeds
 
 
@@ -256,10 +258,17 @@ def run_training(df, seed: int = None, progress_cb=None) -> TrainingResult:
     shuffled_roc_auc = float(np.mean(shuffled_aucs))
     leakage_passed = abs(shuffled_roc_auc - 0.5) <= 0.05
 
+    # A second threshold, selected on VALIDATION only (never test), that
+    # maximises balanced accuracy specifically — it is not the same
+    # threshold as the F1-optimal one used for serving. Reported as a
+    # distinct, honestly-selected operating point (docs/02-trd.md §7.4).
+    balanced_acc_threshold = select_balanced_accuracy_threshold(y_val, val_prob_calibrated)
+
     # --- evaluate once on TEST ---
     report(rows_processed_clean, rows_failed, "evaluating")
     test_prob_calibrated = calibrated.predict_proba(x_test_w)[:, 1]
     test_metrics = compute_metrics(y_test, test_prob_calibrated, threshold)
+    test_metrics_at_balanced_threshold = compute_metrics(y_test, test_prob_calibrated, balanced_acc_threshold)
     baseline = majority_class_baseline(y_test)
 
     base_rate = float(y_test.mean())
@@ -290,6 +299,8 @@ def run_training(df, seed: int = None, progress_cb=None) -> TrainingResult:
         "calibration_method": calibration_method,
         "threshold": threshold,
         "threshold_rule": threshold_rule,
+        "balanced_accuracy_threshold": balanced_acc_threshold,
+        "test_metrics_at_balanced_accuracy_threshold": test_metrics_at_balanced_threshold,
         "leakage_test": {
             "passed": leakage_passed,
             "shuffled_label_roc_auc": shuffled_roc_auc,

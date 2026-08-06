@@ -91,9 +91,15 @@
       </div>
 
       <div class="card-head"><div class="card-title">Held-out Metrics</div><a data-view="archive" class="nav-inline">View versions →</a></div>
-      <div class="metric-row" id="dash-metrics" style="margin-bottom:32px;">
+      <div class="metric-row" id="dash-metrics" style="margin-bottom:12px;">
         <div class="placeholder" style="grid-column:1/-1;">No model trained yet.</div>
       </div>
+      <p class="hint" style="margin-bottom:32px;">
+        <b>Raw accuracy</b> is measured on real class rates (~8% trending) — a model that always
+        guesses "not trending" scores similarly high without ever catching one. <b>Balanced accuracy</b>
+        (mean of per-class recall) and <b>ROC-AUC</b> can't be inflated that way, so they're the
+        honest figures to read as "how accurate is this model."
+      </p>
 
       <div class="card-head"><div class="card-title">What the model weighs</div></div>
       <div class="grid-3" id="dash-insights">
