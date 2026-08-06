@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+data/*
+!data/.gitignore
+models/*.joblib
+models/*.json
+!models/MANIFEST.json
+cache/
+app.db
+*.log
+.DS_Store
+node_modules/
