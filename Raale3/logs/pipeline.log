@@ -1,0 +1,195 @@
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | ============================================================
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | CONTENT TRENDING PREDICTOR — TRAINING PIPELINE START
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | ============================================================
+2026-08-06 19:43:52 | INFO     | src.utils.io | Configuration loaded from: config/config.yaml
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | Loading raw data from: data/raw/train_full.csv
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | Raw data loaded: 6000 rows × 9 columns
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Starting data cleaning on 6000 rows, 9 columns
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Deduplication: removed 0 duplicate rows
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Text null imputation: {'description': 167, 'tags': 3262, 'genre': 678}
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | duration_minutes: coerced 0 invalid values to median (87.0)
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Datetime column 'upload_time': 0 parse failures
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Removed 0 rows with non-positive duration
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:43:52 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 6000 rows x 8 columns
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | Cleaning audit: {'initial_rows': 6000, 'duplicates_removed': 0, 'target_nulls_dropped': 0, 'text_nulls_imputed': {'description': 167, 'tags': 3262, 'genre': 678}, 'duration_invalid_imputed': 0, 'upload_time_parse_failures': 0, 'negative_duration_dropped': 0, 'dropped_columns': ['id'], 'final_rows': 6000, 'final_columns': 8}
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Starting feature engineering on 6000 rows
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Temporal features extracted from 'upload_time'
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Duration features engineered
+2026-08-06 19:43:52 | INFO     | src.features.engineering | text_soup column constructed
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Title signal features extracted
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Language features extracted
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Primary genre feature extracted
+2026-08-06 19:43:52 | INFO     | src.features.engineering | Feature engineering complete. Output shape: 6000 rows x 22 cols
+2026-08-06 19:43:52 | INFO     | src.features.preprocessor | Feature matrix shape: (6000, 17) | Target shape: (6000,)
+2026-08-06 19:43:52 | INFO     | src.pipelines.train_pipeline | Feature matrix: (6000, 17) | Target positives: 9.00%
+2026-08-06 19:43:52 | INFO     | src.models.train | Split — Train: 4800 rows (9% positive) | Test: 1200 rows (9% positive)
+2026-08-06 19:43:52 | INFO     | src.features.preprocessor | Preprocessor built — TF-IDF(max=3000), 10 numeric, 3 binary, 3 categorical
+2026-08-06 19:43:52 | INFO     | src.features.preprocessor | Fitting preprocessor on 4800 training rows…
+2026-08-06 19:43:53 | INFO     | src.features.preprocessor | Preprocessor fitted successfully
+2026-08-06 19:43:53 | INFO     | src.features.preprocessor | Extracted 3109 feature names from preprocessor
+2026-08-06 19:43:53 | INFO     | src.models.train | Model candidates prepared: ['logistic_regression', 'random_forest', 'xgboost']
+2026-08-06 19:43:53 | INFO     | src.models.train | Training: logistic_regression
+2026-08-06 19:43:54 | INFO     | src.models.train | logistic_regression | CV ROC_AUC: 0.8627 ± 0.0164
+2026-08-06 19:43:54 | INFO     | src.models.train | logistic_regression | Training complete
+2026-08-06 19:43:54 | INFO     | src.models.train | Training: random_forest
+2026-08-06 19:43:56 | INFO     | src.models.train | random_forest | CV ROC_AUC: 0.8575 ± 0.0248
+2026-08-06 19:43:56 | INFO     | src.models.train | random_forest | Training complete
+2026-08-06 19:43:56 | INFO     | src.models.train | Training: xgboost
+2026-08-06 19:43:58 | INFO     | src.models.train | xgboost | CV ROC_AUC: 0.8480 ± 0.0256
+2026-08-06 19:43:59 | INFO     | src.models.train | xgboost | Training complete
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | Evaluating: logistic_regression on test set…
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | logistic_regression | Accuracy=0.8367 | Precision=0.3167 | Recall=0.7037 | F1=0.4368 | ROC-AUC=0.8685
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | Evaluating: random_forest on test set…
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | random_forest | Accuracy=0.8350 | Precision=0.3077 | Recall=0.6667 | F1=0.4211 | ROC-AUC=0.8544
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | Evaluating: xgboost on test set…
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | xgboost | Accuracy=0.9050 | Precision=0.4758 | Recall=0.5463 | F1=0.5086 | ROC-AUC=0.8660
+2026-08-06 19:43:59 | INFO     | src.models.evaluate | Champion model selected: logistic_regression | ROC_AUC = 0.8685
+2026-08-06 19:43:59 | INFO     | src.utils.io | Artifact saved: models/production/best_model.joblib (134.54 KB)
+2026-08-06 19:43:59 | INFO     | src.utils.io | Artifact saved: models/encoders/preprocessor.joblib (109.63 KB)
+2026-08-06 19:43:59 | INFO     | src.utils.io | JSON saved: models/production/metrics.json
+2026-08-06 19:43:59 | INFO     | src.utils.io | JSON saved: models/production/feature_names.json
+2026-08-06 19:43:59 | INFO     | src.pipelines.train_pipeline | Artifacts saved:
+  Model     → models/production/best_model.joblib
+  Preprocessor → models/encoders/preprocessor.joblib
+  Metrics   → models/production/metrics.json
+  Features  → models/production/feature_names.json
+2026-08-06 19:43:59 | INFO     | src.pipelines.train_pipeline | ============================================================
+2026-08-06 19:43:59 | INFO     | src.pipelines.train_pipeline | PIPELINE COMPLETE in 6.4s | Champion: logistic_regression | ROC-AUC: 0.8685
+2026-08-06 19:43:59 | INFO     | src.pipelines.train_pipeline | ============================================================
+2026-08-06 19:44:07 | INFO     | src.utils.io | Configuration loaded from: config/config.yaml
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 200 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 0 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'description': 6, 'tags': 111, 'genre': 25}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 0 invalid values to median (89.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 0 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 0 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 200 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 200 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 0 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'description': 6, 'tags': 111, 'genre': 25}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 0 invalid values to median (89.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 0 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 0 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 200 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Starting feature engineering on 200 rows
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Temporal features extracted from 'upload_time'
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Duration features engineered
+2026-08-06 19:44:07 | INFO     | src.features.engineering | text_soup column constructed
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Title signal features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Language features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Primary genre feature extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Feature engineering complete. Output shape: 200 rows x 22 cols
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 200 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 0 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'description': 6, 'tags': 111, 'genre': 25}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 0 invalid values to median (89.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 0 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 0 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 200 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Starting feature engineering on 200 rows
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Temporal features extracted from 'upload_time'
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Duration features engineered
+2026-08-06 19:44:07 | INFO     | src.features.engineering | text_soup column constructed
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Title signal features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Language features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Primary genre feature extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Feature engineering complete. Output shape: 200 rows x 22 cols
+2026-08-06 19:44:07 | INFO     | src.features.preprocessor | Feature matrix shape: (200, 17) | Target shape: (200,)
+2026-08-06 19:44:07 | INFO     | src.features.preprocessor | Preprocessor built — TF-IDF(max=3000), 10 numeric, 3 binary, 3 categorical
+2026-08-06 19:44:07 | INFO     | src.features.preprocessor | Fitting preprocessor on 160 training rows…
+2026-08-06 19:44:07 | INFO     | src.features.preprocessor | Preprocessor fitted successfully
+2026-08-06 19:44:07 | INFO     | src.utils.io | Configuration loaded from: config/config.yaml
+2026-08-06 19:44:07 | INFO     | src.utils.io | Artifact loaded from: models/production/best_model.joblib
+2026-08-06 19:44:07 | INFO     | src.pipelines.predict_pipeline | Prediction pipeline loaded from: models/production/best_model.joblib
+2026-08-06 19:44:07 | INFO     | src.pipelines.predict_pipeline | Feature names extracted: 3109 features
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Starting feature engineering on 1 rows
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Temporal features extracted from 'upload_time'
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Duration features engineered
+2026-08-06 19:44:07 | INFO     | src.features.engineering | text_soup column constructed
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Title signal features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Language features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Primary genre feature extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Feature engineering complete. Output shape: 1 rows x 21 cols
+2026-08-06 19:44:07 | INFO     | src.pipelines.predict_pipeline | Prediction: Trending | Score: 85/100 | Confidence: High | Features: 5 | Recommendations: 0
+2026-08-06 19:44:07 | INFO     | src.utils.io | Configuration loaded from: config/config.yaml
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Starting feature engineering on 1 rows
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Temporal features extracted from 'upload_time'
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Duration features engineered
+2026-08-06 19:44:07 | INFO     | src.features.engineering | text_soup column constructed
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Title signal features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Language features extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Primary genre feature extracted
+2026-08-06 19:44:07 | INFO     | src.features.engineering | Feature engineering complete. Output shape: 1 rows x 21 cols
+2026-08-06 19:44:07 | INFO     | src.pipelines.predict_pipeline | Prediction: Trending | Score: 85/100 | Confidence: High | Features: 5 | Recommendations: 0
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Starting data cleaning on 5 rows, 9 columns
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Deduplication: removed 1 duplicate rows
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped 0 rows with null target
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Text null imputation: {'title': 1, 'description': 1, 'tags': 1, 'genre': 1}
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | duration_minutes: coerced 1 invalid values to median (90.0)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Datetime column 'upload_time': 1 parse failures
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Pipe-delimited fields normalized (genre, tags)
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Removed 1 rows with non-positive duration
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Dropped columns: ['id']
+2026-08-06 19:44:07 | INFO     | src.data.cleaner | Cleaning complete. Final shape: 3 rows x 8 columns

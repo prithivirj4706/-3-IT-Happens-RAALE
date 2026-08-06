@@ -1,0 +1,66 @@
+# ============================================================
+# Content Trending Predictor - Master Configuration
+# ============================================================
+
+project:
+  name: "content-trending-predictor"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  train_path: "data/raw/train_full.csv"
+  processed_path: "data/processed/"
+  features_path: "data/features/"
+  target_column: "label"
+  text_columns: ["title", "description", "tags", "genre"]
+  datetime_columns: ["upload_time"]
+  drop_columns: ["id"]
+  test_size: 0.2
+  stratify: true
+
+features:
+  max_tfidf_features: 3000
+  duration_bins: [0, 30, 60, 90, 120, 999]
+  duration_labels: ["very_short", "short", "medium", "long", "very_long"]
+  correlation_threshold: 0.85
+
+model:
+  models_to_train: ["logistic_regression", "random_forest", "xgboost"]
+  primary_metric: "roc_auc"
+  class_weight: "balanced"
+  cv_folds: 5
+
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    solver: "lbfgs"
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_split: 5
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: 10
+    eval_metric: "logloss"
+
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1", "roc_auc"]
+  classification_threshold: 0.5
+  confidence_thresholds:
+    high: 0.80
+    medium: 0.60
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "models/production/best_model.joblib"
+  preprocessor_path: "models/encoders/preprocessor.joblib"
+  metrics_path: "models/production/metrics.json"
+  feature_names_path: "models/production/feature_names.json"

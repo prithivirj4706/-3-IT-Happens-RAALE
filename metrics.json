@@ -1,0 +1,58 @@
+{
+  "champion_model": "logistic_regression",
+  "champion_metrics": {
+    "model_name": "logistic_regression",
+    "accuracy": 0.8367,
+    "precision": 0.3167,
+    "recall": 0.7037,
+    "f1": 0.4368,
+    "roc_auc": 0.8685,
+    "cv_mean": 0.8627,
+    "cv_std": 0.0164,
+    "classification_threshold": 0.5,
+    "test_set_size": 1200,
+    "test_positive_rate": 0.09
+  },
+  "all_model_metrics": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "accuracy": 0.8367,
+      "precision": 0.3167,
+      "recall": 0.7037,
+      "f1": 0.4368,
+      "roc_auc": 0.8685,
+      "cv_mean": 0.8627,
+      "cv_std": 0.0164,
+      "classification_threshold": 0.5,
+      "test_set_size": 1200,
+      "test_positive_rate": 0.09
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "accuracy": 0.835,
+      "precision": 0.3077,
+      "recall": 0.6667,
+      "f1": 0.4211,
+      "roc_auc": 0.8544,
+      "cv_mean": 0.8575,
+      "cv_std": 0.0248,
+      "classification_threshold": 0.5,
+      "test_set_size": 1200,
+      "test_positive_rate": 0.09
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "accuracy": 0.905,
+      "precision": 0.4758,
+      "recall": 0.5463,
+      "f1": 0.5086,
+      "roc_auc": 0.866,
+      "cv_mean": 0.848,
+      "cv_std": 0.0256,
+      "classification_threshold": 0.5,
+      "test_set_size": 1200,
+      "test_positive_rate": 0.09
+    }
+  },
+  "feature_count": 3109
+}
