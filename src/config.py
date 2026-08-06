@@ -41,7 +41,13 @@ TMDB_API_KEY: str | None = os.environ.get("TMDB_API_KEY") or None
 ENRICHMENT_ENABLED: bool = _bool("ENRICHMENT_ENABLED", False)
 ENRICHMENT_TIMEOUT_S: float = _float("ENRICHMENT_TIMEOUT_S", 2.0)
 
-CORS_ALLOW_ORIGIN: str = os.environ.get("CORS_ALLOW_ORIGIN", "http://localhost:8080")
+# Comma-separated list; defaults cover the UI opened as either localhost or
+# 127.0.0.1 (browsers treat those as distinct origins for CORS).
+CORS_ALLOW_ORIGINS: list[str] = [
+    o.strip() for o in os.environ.get(
+        "CORS_ALLOW_ORIGIN", "http://localhost:8080,http://127.0.0.1:8080"
+    ).split(",") if o.strip()
+]
 
 DB_PATH: str = os.environ.get("DB_PATH", str(Path(__file__).resolve().parent.parent / "state" / "app.db"))
 MODEL_STORE_PATH: str = os.environ.get("MODEL_STORE_PATH", str(Path(__file__).resolve().parent.parent / "models"))

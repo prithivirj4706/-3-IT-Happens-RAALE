@@ -6,10 +6,10 @@ engine (adapted from
 [entbappy/Movie-Recommender-System-Using-Machine-Learning](https://github.com/entbappy/Movie-Recommender-System-Using-Machine-Learning))
 that supplies both a human-checkable evidence trail and a real model feature.
 
-**Status: backend built and tested (Phases 0/1/3/4/5/6 of the plan). UI (Phase 2) is next.**
-`api` — FastAPI, all six endpoints from the contract, the feature pipeline, the similarity
-engine, and the classifier — runs standalone via `docker compose up`. See
-[`docs/06-implementation-plan.md`](docs/06-implementation-plan.md) for what's done vs. pending.
+**Status: full stack built and tested — backend + UI.** `docker compose up` brings up both
+the FastAPI `api` (all six contract endpoints, feature pipeline, similarity engine,
+classifier) and the `ui` (a static TrendSense-styled front end). See
+[`docs/06-implementation-plan.md`](docs/06-implementation-plan.md) for phase status.
 
 ## Read in this order
 
@@ -37,10 +37,16 @@ cloned for study at `docs/reference/` notes in `02-trd.md §4.5`.
 docker compose up --build
 ```
 
-Brings up `api` on `http://localhost:8000` — one command, zero manual steps. Cold start
-serves `/health` as `503 {"status":"degraded","reason":"no_model_loaded"}` until a model
-is trained (`docs/03-app-flow.md §6.1`); `ui` (Phase 2) is not built yet, so drive it with
-`curl` or the endpoints below in the meantime.
+Brings up the `ui` on `http://localhost:8080` and `api` on `http://localhost:8000` — one
+command, zero manual steps. Open the UI in a browser, or drive the API directly with
+`curl`. Cold start serves `/health` as `503 {"status":"degraded","reason":"no_model_loaded"}`
+until a model is trained (`docs/03-app-flow.md §6.1`), and the UI reflects that honestly
+(the score form is disabled with a reason until a model exists).
+
+The front end is styled from the supplied Stitch **TrendSense AI** design set
+(`docs/reference/stitch_design/`) — deep-navy studio aesthetic, glassmorphism cards, indigo
+accents — applied to the real, honesty-preserving screens: an ungrounded prediction renders
+as an amber, dashed "not enough signal" card, never as a confident low score.
 
 ```bash
 curl -X POST http://localhost:8000/train -F "file=@data/train_full.csv"   # -> job_id
@@ -75,8 +81,8 @@ Dataset build (`scripts/build_dataset.py`) pulls two Kaggle datasets via `kaggle
 | SQLite job/version/prediction store, atomic `MANIFEST.json` | ✅ `src/store/` |
 | All six API endpoints (`/train /status /health /predict /similar /metrics` + `/models`) | ✅ `src/api/` |
 | TMDB enrichment client (circuit breaker, cache, off by default) | ✅ `src/enrichment/` |
-| Dockerfile (non-root, pinned, healthcheck) + `docker-compose.yml` | ✅ |
-| `ui/` (static HTML/CSS/JS per `docs/04-uiux-design-brief.md`) | ⏳ Phase 2 |
+| Dockerfiles (api non-root + pinned + healthcheck; ui nginx-unprivileged) + `docker-compose.yml` | ✅ |
+| `ui/` — TrendSense-styled static front end (dashboard, simulator, evidence, archive, train) | ✅ |
 | `REPORT.md` | ⏳ Phase 7, written after a real judged run |
 
 **Known trade-off:** the serving image is ~700MB, over the 400MB stretch target

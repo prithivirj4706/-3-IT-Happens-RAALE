@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendSense AI — Trending Content Prediction</title>
+  <!-- Fonts load from Google Fonts with a full system fallback in style.css;
+       the layout holds if the network is unavailable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="conn-error" class="conn-error" role="alert">Cannot reach the API — check that it is running.</div>
+
+  <!-- ===================== Sidebar ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">TrendSense AI</div>
+        <div class="brand-sub">Creator Studio</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-view="simulator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-4 8a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-4-8V3"/></svg>
+        Simulator
+      </button>
+      <button class="nav-item" data-view="similar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="18" cy="8" r="2.5"/><path d="M22 21v-1a4 4 0 0 0-3-3.87"/></svg>
+        Evidence
+      </button>
+      <button class="nav-item" data-view="archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3z"/><path d="M5 7v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7"/><path d="M9 12h6"/></svg>
+        Archive
+      </button>
+      <button class="nav-item" data-view="train">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Train
+      </button>
+    </nav>
+
+    <div class="nav-spacer"></div>
+    <div class="nav-foot">
+      <button class="nav-item" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg>
+        Help
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== Main ===================== -->
+  <main class="main">
+    <!-- honesty ribbon (P0), always visible -->
+    <div class="topbar">
+      <div class="ribbon" id="ribbon" aria-live="polite">
+        <div class="ribbon-state"><span class="dot grey" id="ribbon-dot"></span><span id="ribbon-label">Checking…</span></div>
+        <div class="ribbon-sep"></div>
+        <div class="ribbon-chip">model <b id="ribbon-model">—</b></div>
+        <div class="ribbon-chip">PR-AUC <b id="ribbon-prauc">—</b></div>
+        <div class="ribbon-chip">ROC-AUC <b id="ribbon-rocauc">—</b></div>
+        <div class="ribbon-chip">base rate <b id="ribbon-base">—</b></div>
+        <div class="ribbon-note" id="ribbon-note">held-out test</div>
+      </div>
+    </div>
+
+    <!-- ===== Dashboard ===== -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <h1>Trend Intelligence</h1>
+        <p>The model's current readiness and its honest, held-out evaluation. Every number here is measured on data the model never trained on.</p>
+      </div>
+
+      <div class="score-card" id="dash-hero" style="margin-bottom:24px;">
+        <span class="score-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+          Model Status
+        </span>
+        <div class="score-number" id="dash-score">—</div>
+        <div class="score-verdict" id="dash-verdict">Awaiting a trained model</div>
+        <p class="score-sub" id="dash-sub">Train a model on the Train tab to see held-out performance.</p>
+      </div>
+
+      <div class="card-head"><div class="card-title">Held-out Metrics</div><a data-view="archive" class="nav-inline">View versions →</a></div>
+      <div class="metric-row" id="dash-metrics" style="margin-bottom:32px;">
+        <div class="placeholder" style="grid-column:1/-1;">No model trained yet.</div>
+      </div>
+
+      <div class="card-head"><div class="card-title">What the model weighs</div></div>
+      <div class="grid-3" id="dash-insights">
+        <div class="insight">
+          <div class="insight-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H4z"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div>
+          <h4>Upload-time signal</h4>
+          <p>Hour-of-day and weekday are cyclically encoded — the model learns whether prime-time uploads correlate with trending in your data.</p>
+        </div>
+        <div class="insight">
+          <div class="insight-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="12" r="8"/><circle cx="8" cy="9" r="1"/><circle cx="8" cy="15" r="1"/></svg></div>
+          <h4>Content similarity</h4>
+          <p>Each item is compared to its nearest neighbours in the training set; how many of them trended feeds the score and the Evidence tab.</p>
+        </div>
+        <div class="insight">
+          <div class="insight-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h4>Honest abstention</h4>
+          <p>When an upload is unlike anything seen in training, the model returns <b>not enough signal</b> instead of a confident guess.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Simulator (predict) ===== -->
+    <section class="view" id="view-simulator">
+      <div class="view-head">
+        <h1>Trend Simulator</h1>
+        <p>Submit an upload's metadata and get a calibrated trending-likelihood score — with the evidence behind it, and an honest "I don't know" when the model can't stand behind an answer.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              Content Metadata
+            </div>
+            <button class="btn btn-ghost" id="btn-reset" style="min-height:36px;padding:0 14px;">Reset</button>
+          </div>
+
+          <form id="predict-form" novalidate>
+            <div class="field">
+              <label for="f-title">Title</label>
+              <input type="text" id="f-title" value="Midnight Run" required />
+              <div class="field-error" data-error="title"></div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-genre">Genre</label>
+                <input type="text" id="f-genre" list="genre-list" value="Thriller" />
+                <datalist id="genre-list"></datalist>
+                <div class="field-error" data-error="genre"></div>
+              </div>
+              <div class="field">
+                <label for="f-language">Language</label>
+                <input type="text" id="f-language" list="lang-list" value="en" />
+                <datalist id="lang-list"></datalist>
+                <div class="field-error" data-error="language"></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-duration">Duration (minutes)</label>
+                <input type="number" id="f-duration" value="24" min="1" step="1" />
+                <div class="field-error" data-error="duration_minutes"></div>
+              </div>
+              <div class="field">
+                <label for="f-time">Upload time (UTC)</label>
+                <input type="datetime-local" id="f-time" value="2026-08-06T18:30" />
+                <div class="field-error" data-error="upload_time"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-tags">Tags <span style="text-transform:none;letter-spacing:0;">(Enter to add)</span></label>
+              <input type="text" id="f-tags" placeholder="suspense, indie…" />
+              <div class="chips" id="tag-chips"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-predict" style="margin-top:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+              Score content
+            </button>
+            <p class="hint" id="predict-blocked-hint" style="display:none;"></p>
+          </form>
+
+          <details style="margin-top:20px;">
+            <summary style="cursor:pointer;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);">Preview request JSON</summary>
+            <pre id="preview-json" style="background:var(--bg);border:1px solid var(--border-soft);border-radius:var(--r);padding:14px;margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);overflow-x:auto;"></pre>
+          </details>
+        </div>
+
+        <div>
+          <div class="score-card" id="score-card">
+            <span class="score-eyebrow">Trend Potential</span>
+            <div class="score-number" id="s-number">—</div>
+            <div class="score-verdict" id="s-verdict">Submit metadata to get a score</div>
+            <div class="prob-bar" id="s-bar" style="display:none;"><div class="prob-fill" id="s-fill"></div><div class="prob-threshold" id="s-thr"></div></div>
+            <p class="score-sub" id="s-sub"></p>
+            <div class="score-meta" id="s-meta"></div>
+            <div class="because" id="s-because"></div>
+          </div>
+          <button class="btn btn-ghost" id="btn-see-evidence" style="width:100%;margin-top:16px;display:none;">See similar content →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Evidence (similar) ===== -->
+    <section class="view" id="view-similar">
+      <div class="view-head">
+        <h1>Evidence</h1>
+        <p>The content in the training set most similar to your last submission — and how much of it actually trended. This is the human-checkable trail behind the score.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          Nearest neighbours
+        </div></div>
+        <div class="evidence-head" id="evidence-head">Submit metadata on the Simulator tab first.</div>
+        <div class="neighbours" id="neighbours"></div>
+      </div>
+    </section>
+
+    <!-- ===== Archive (models) ===== -->
+    <section class="view" id="view-archive">
+      <div class="view-head">
+        <h1>Model Archive</h1>
+        <p>Every trained version and its held-out metrics. Promote a previous version to roll back a bad retrain — no retraining required.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v4H3z"/><path d="M5 7v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7"/></svg>
+          Trained versions
+        </div><button class="btn btn-ghost" id="btn-refresh-models" style="min-height:36px;padding:0 14px;">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Version</th><th>Feature set</th><th>ROC-AUC</th><th>PR-AUC</th><th>Created</th><th>Status</th><th></th></tr></thead>
+            <tbody id="models-body"><tr><td colspan="7"><div class="empty">No models trained yet.</div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Train ===== -->
+    <section class="view" id="view-train">
+      <div class="view-head">
+        <h1>Train a Model</h1>
+        <p>Upload a labelled CSV. Training runs in the background; progress below reflects real row counts, including failures — not a spinner.</p>
+      </div>
+      <div class="card" style="max-width:720px;">
+        <div class="card-head"><div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Dataset
+        </div></div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a CSV file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <div>Drop a CSV here or click to choose</div>
+          <div class="file-name" id="file-name"></div>
+          <input type="file" id="file-input" accept=".csv" class="visually-hidden" />
+        </div>
+
+        <button class="btn btn-primary" id="btn-train" style="margin-top:18px;" disabled>Start training</button>
+
+        <div class="progress-wrap" id="progress-wrap" style="display:none;">
+          <div class="progress-caption"><span id="progress-phase">queued…</span><span id="progress-count">0 / 0</span></div>
+          <progress id="progress-bar" max="100" value="0" aria-valuetext="0 percent"></progress>
+        </div>
+
+        <div id="train-banner-slot"></div>
+        <div class="row-errors" id="row-errors" style="display:none;">
+          <details><summary id="row-errors-summary"></summary><ul id="row-errors-list"></ul></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

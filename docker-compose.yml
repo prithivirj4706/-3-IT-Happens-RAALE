@@ -1,9 +1,18 @@
-# The `ui` service (docs/04-uiux-design-brief.md) is added in the UI build
-# phase (docs/06-implementation-plan.md Phase 2) — this backend delivery
-# stands up `api` alone, and its port is published to localhost so it is
-# independently reachable and curl-verifiable per handout Part 4 in the
-# meantime.
+# `docker compose up` brings up both `ui` (nginx, static TrendSense front-end)
+# and `api` (FastAPI + the model pipeline) with zero manual steps — handout
+# requirement 7.1 #1. The UI is reachable at http://localhost:8080 and talks
+# to the API at http://localhost:8000; both ports are published so a judge can
+# also curl the API contract directly (handout Part 4).
 services:
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+
   api:
     build:
       context: .

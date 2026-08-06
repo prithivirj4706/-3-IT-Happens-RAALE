@@ -39,7 +39,7 @@ app = FastAPI(title="Trending Content Prediction API", version="1.0", lifespan=l
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[config.CORS_ALLOW_ORIGIN],
+    allow_origins=config.CORS_ALLOW_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

@@ -109,6 +109,7 @@ class ModelVersionOut(BaseModel):
     is_current: bool
     test_roc_auc: float | None = None
     test_pr_auc: float | None = None
+    feature_set: str | None = None
 
 
 class ErrorEnvelope(BaseModel):

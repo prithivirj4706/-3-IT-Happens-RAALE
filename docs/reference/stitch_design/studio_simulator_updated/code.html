@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrendSense Studio Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Geist:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#111c2d",
+                    "secondary-container": "#39485a",
+                    "surface-container-low": "#0F172A",
+                    "background": "#0F172A",
+                    "tertiary-container": "#8691a7",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed": "#0d1c2d",
+                    "outline-variant": "#464554",
+                    "on-tertiary-container": "#1f2a3c",
+                    "primary-fixed-dim": "#3B82F6",
+                    "tertiary-fixed": "#d8e3fb",
+                    "error": "#ffb4ab",
+                    "secondary": "#8B5CF6",
+                    "surface-container-lowest": "#0F172A",
+                    "on-background": "#F8FAFC",
+                    "on-primary-fixed": "#F8FAFC",
+                    "secondary-fixed-dim": "#8B5CF6",
+                    "surface": "#0F172A",
+                    "surface-tint": "#3B82F6",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#a7b6cc",
+                    "surface-container": "#1E293B",
+                    "on-primary": "#F8FAFC",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-on-surface": "#283044",
+                    "surface-dim": "#0F172A",
+                    "on-primary-container": "#F8FAFC",
+                    "on-error": "#690005",
+                    "surface-variant": "#1E293B",
+                    "on-tertiary": "#263143",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#1E293B",
+                    "secondary-fixed": "#d4e4fa",
+                    "on-secondary": "#233143",
+                    "error-container": "#93000a",
+                    "on-surface": "#F8FAFC",
+                    "on-surface-variant": "#c7c4d7",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "tertiary": "#bcc7de",
+                    "surface-container-highest": "#1E293B",
+                    "on-secondary-fixed-variant": "#39485a",
+                    "primary-container": "#8083ff",
+                    "inverse-surface": "#F8FAFC",
+                    "primary": "#3B82F6",
+                    "on-primary-fixed-variant": "#F8FAFC",
+                    "surface-bright": "#31394d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "stack-gap": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .rim-light {
+            box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.15), inset -1px -1px 0px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: theme('colors.primary');
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            transition: transform 0.2s;
+        }
+        
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.surface-variant');
+            border-radius: 2px;
+        }
+        
+        /* Circular Progress Gauge */
+        .gauge-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .gauge-svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gauge-bg {
+            fill: none;
+            stroke: theme('colors.surface-variant');
+            stroke-width: 8;
+        }
+        
+        .gauge-progress {
+            fill: none;
+            stroke: theme('colors.primary');
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48; /* 2 * pi * r (90) */
+            stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Ambient Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.05) 0%, rgba(15,23,42,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Ambient Background Lighting -->
+<div class="ambient-glow top-0 left-1/4"></div>
+<div class="ambient-glow bottom-0 right-1/4" style="background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, rgba(15,23,42,0) 70%);"></div>
+<!-- TopNavBar -->
+<header class="hidden md:flex justify-between items-center px-container-padding h-16 w-full fixed top-0 z-50 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl bg-surface-container/40 border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface dark:text-on-surface">TrendSense AI</span>
+</div>
+<div class="flex-1 flex justify-start pl-12">
+<!-- Search Bar on left -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container border border-white/10 rounded-full py-1.5 pl-9 pr-4 text-sm focus:outline-none focus:border-primary/50 text-on-surface transition-colors placeholder:text-on-surface-variant/50" placeholder="Search trends..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 Active: opacity-80 scale-[0.99] transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 Active: opacity-80 scale-[0.99] transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden rim-light">
+<img alt="Creator profile avatar" class="w-full h-full object-cover" data-alt="A minimalist, high-quality portrait of a creative professional in a dimly lit studio environment. Soft blue and purple rim lighting highlights their features. The background is dark and out of focus, maintaining a premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxeCQHW4UZKywyd6r2D9qpJMmMXUZPujYuyoCvmlBQAXUiLYpsw3QhipnKllcOF_lP7Dgre6CIbnH-kRRHf9kaBeyJ9elaeYhcsY34qf5RrbL3cBayackFcLTCr9niuDUkYAaJvSYdyjWkcUYXXTl59Rd4GEf0WSIe6GvIsxlnc7RvUrKtovG4C8UDpfoowAdB414tmj_wsWCLAzHuVhup5eFhO4Alu4CZVu9Zl0bU8q8LumZj1Q46"/>
+</div>
+</div>
+</header>
+<!-- Main Layout Container -->
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-8 px-4 gap-stack-gap fixed left-0 top-16 w-20 hover:w-64 transition-all duration-300 group z-40 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-2xl border-r border-white/5">
+<div class="flex items-center gap-4 px-3 mb-6 overflow-hidden">
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+<div class="font-headline-md text-headline-md text-primary" style="font-size: 16px; line-height: 24px;">TrendSense</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Creator Studio</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<!-- Home -->
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">home_max</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Home</span>
+</a>
+<!-- Insights (Active) -->
+<a class="flex items-center gap-4 bg-primary/10 text-primary rounded-xl px-3 py-3 Active: scale-95 transition-transform overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap font-semibold">Insights</span>
+</a>
+<!-- Trends -->
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Trends</span>
+</a>
+<!-- Library -->
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Library</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Analytics</span>
+</a>
+</div>
+<div class="flex flex-col gap-2 mt-auto border-t border-white/5 pt-4">
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 rounded-xl overflow-hidden" href="#">
+<span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Account</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-20 p-4 md:p-container-padding transition-all duration-300 w-full">
+<div class="max-w-7xl mx-auto space-y-8 mt-4">
+<!-- Header -->
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Trend Simulator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Adjust metadata vectors to simulate potential audience impact and discover hidden narrative trends.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Controls (Span 7) -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Metadata Tuner Card -->
+<div class="glass-panel rounded-xl p-6 rim-light flex flex-col gap-6">
+<div class="flex justify-between items-center border-b border-white/5 pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                                    Vector Configuration
+                                </h2>
+<button class="px-4 py-2 rounded-lg bg-surface-variant text-on-surface text-sm font-medium hover:bg-primary/20 transition-colors">Reset</button>
+</div>
+<!-- Dropdowns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Primary Category</label>
+<div class="relative">
+<select class="w-full bg-surface-container border border-outline/30 rounded-lg py-3 px-4 appearance-none text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<option>Technology &amp; AI</option>
+<option>Sustainable Living</option>
+<option>Digital Art</option>
+<option>Future of Work</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Target Demographic</label>
+<div class="relative">
+<select class="w-full bg-surface-container border border-outline/30 rounded-lg py-3 px-4 appearance-none text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<option>Gen Z Creators</option>
+<option>Millennial Professionals</option>
+<option>Early Adopters</option>
+<option>General Audience</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Sliders -->
+<div class="space-y-6 pt-4">
+<!-- Slider 1 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<label class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">visibility</span>
+                                            Visual Complexity
+                                        </label>
+<span class="font-label-sm text-label-sm text-primary" id="val-visual">75%</span>
+</div>
+<input id="slider-visual" max="100" min="0" oninput="updateSlider('visual')" type="range" value="75"/>
+</div>
+<!-- Slider 2 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<label class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">psychology</span>
+                                            Narrative Depth
+                                        </label>
+<span class="font-label-sm text-label-sm text-primary" id="val-narrative">40%</span>
+</div>
+<input id="slider-narrative" max="100" min="0" oninput="updateSlider('narrative')" type="range" value="40"/>
+</div>
+<!-- Slider 3 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<label class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">bolt</span>
+                                            Emotional Resonance
+                                        </label>
+<span class="font-label-sm text-label-sm text-primary" id="val-emotional">85%</span>
+</div>
+<input id="slider-emotional" max="100" min="0" oninput="updateSlider('emotional')" type="range" value="85"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Feedback (Span 5) -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Prediction Gauge Card -->
+<div class="glass-panel rounded-xl p-8 rim-light flex flex-col items-center justify-center relative overflow-hidden flex-1 min-h-[400px]">
+<!-- Soft glow behind gauge -->
+<div class="absolute inset-0 bg-primary/5 blur-3xl rounded-full scale-150"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-8 relative z-10">Trend Potential</h3>
+<div class="gauge-container relative z-10">
+<svg class="gauge-svg" viewbox="0 0 200 200">
+<circle class="gauge-bg" cx="100" cy="100" r="90"></circle>
+<circle class="gauge-progress" cx="100" cy="100" id="gauge-circle" r="90"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-on-surface" id="score-display">72</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">Score</span>
+</div>
+</div>
+<div class="mt-8 text-center relative z-10">
+<p class="font-body-md text-body-md text-primary">High probability of viral propagation in niche communities.</p>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-md text-[18px] font-semibold hover:bg-primary-fixed transition-colors shadow-[0_0_20px_rgba(59,130,246,0.2)]">
+                            Generate Insights
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Script for interactivity -->
+<script>
+        function updateGauge(score) {
+            const circle = document.getElementById('gauge-circle');
+            const circumference = 2 * Math.PI * 90; // r=90
+            // Calculate offset (0 is full, circumference is empty)
+            const offset = circumference - (score / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            // Animate number
+            const display = document.getElementById('score-display');
+            let current = parseInt(display.innerText);
+            const target = Math.round(score);
+            
+            if(current === target) return;
+            
+            const step = target > current ? 1 : -1;
+            const timer = setInterval(() => {
+                current += step;
+                display.innerText = current;
+                if(current === target) clearInterval(timer);
+            }, 20);
+        }
+
+        function calculateScore() {
+            const v = parseInt(document.getElementById('slider-visual').value);
+            const n = parseInt(document.getElementById('slider-narrative').value);
+            const e = parseInt(document.getElementById('slider-emotional').value);
+            
+            // Simple arbitrary formula for demo
+            const score = (v * 0.4) + (n * 0.3) + (e * 0.3);
+            updateGauge(score);
+        }
+
+        function updateSlider(id) {
+            const val = document.getElementById('slider-' + id).value;
+            document.getElementById('val-' + id).innerText = val + '%';
+            calculateScore();
+        }
+
+        // Initialize gauge on load
+        setTimeout(() => {
+            calculateScore();
+        }, 500);
+    </script>
+</body></html>

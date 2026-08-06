@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intelligence Dashboard - Studio Aesthetic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Geist:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#111c2d",
+                      "secondary-container": "#39485a",
+                      "surface-container-low": "#131b2e",
+                      "background": "#0b1326",
+                      "tertiary-container": "#8691a7",
+                      "outline": "#908fa0",
+                      "on-secondary-fixed": "#0d1c2d",
+                      "outline-variant": "#464554",
+                      "on-tertiary-container": "#1f2a3c",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "tertiary-fixed": "#d8e3fb",
+                      "error": "#ffb4ab",
+                      "secondary": "#b9c8de",
+                      "surface-container-lowest": "#060e20",
+                      "on-background": "#dae2fd",
+                      "on-primary-fixed": "#07006c",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "surface": "#0b1326",
+                      "surface-tint": "#c0c1ff",
+                      "inverse-primary": "#494bd6",
+                      "on-secondary-container": "#a7b6cc",
+                      "surface-container": "#171f33",
+                      "on-primary": "#1000a9",
+                      "on-tertiary-fixed-variant": "#3c475a",
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-on-surface": "#283044",
+                      "surface-dim": "#0b1326",
+                      "on-primary-container": "#0d0096",
+                      "on-error": "#690005",
+                      "surface-variant": "#2d3449",
+                      "on-tertiary": "#263143",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-high": "#222a3d",
+                      "secondary-fixed": "#d4e4fa",
+                      "on-secondary": "#233143",
+                      "error-container": "#93000a",
+                      "on-surface": "#dae2fd",
+                      "on-surface-variant": "#c7c4d7",
+                      "tertiary-fixed-dim": "#bcc7de",
+                      "tertiary": "#bcc7de",
+                      "surface-container-highest": "#2d3449",
+                      "on-secondary-fixed-variant": "#39485a",
+                      "primary-container": "#8083ff",
+                      "inverse-surface": "#dae2fd",
+                      "primary": "#c0c1ff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-bright": "#31394d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-padding": "32px",
+                      "gutter": "24px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Manrope"
+                      ],
+                      "label-sm": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          body {
+              background-color: theme('colors.background');
+              color: theme('colors.on-background');
+          }
+          
+          .glass-panel {
+              background-color: rgba(30, 41, 59, 0.4); /* Subdued slate fallback */
+              backdrop-filter: blur(24px);
+              -webkit-backdrop-filter: blur(24px);
+              box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.1);
+          }
+
+          .score-glow {
+             box-shadow: 0px 0px 80px rgba(192, 193, 255, 0.15); /* Soft primary glow */
+          }
+          
+          /* Custom scrollbar for webkit */
+          ::-webkit-scrollbar {
+              width: 8px;
+          }
+          ::-webkit-scrollbar-track {
+              background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+              background-color: theme('colors.surface-variant');
+              border-radius: 4px;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden min-h-screen">
+<!-- TopNavBar -->
+<nav class="hidden md:flex justify-between items-center px-container-padding h-16 w-full fixed top-0 z-50 bg-surface/60 backdrop-blur-xl bg-surface-container/40 border-b border-white/10 shadow-sm transition-all duration-300" id="topNav">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface">TrendSense AI</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10">
+<img alt="Creator profile avatar" class="w-full h-full object-cover" data-alt="A minimalist, high-end profile avatar for a creative professional in a dark UI environment. Soft, moody lighting illuminating a subtle, abstract geometric shape representing a user profile, against a deep indigo background. The styling is elegant and unobtrusive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATXhBVQTpe4Few-LIg1b6T_UQPUCUCydJTtFiioMyK4WFb0G5bkqXeTK56rSoyP94Q0IA0KcLyA7cvEkWPH6DsZ0CRXeHmb8-gj7um7HYk9xd2w7HkAn62dtOZtnKrQ8VyPznd4-ULNIVtWbiiFdEHqHT71h8x9xsfsAsU6UmHGiTUhgvkWSGyq2p0JactD1ZmNxqk50eiOV6zRjH_gzc6I0vM24RFY0m2bkEGJuMY2li5ofgOsIct"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col h-full py-8 px-4 gap-stack-gap fixed left-0 top-0 w-20 hover:w-64 transition-all duration-300 group z-40 bg-surface-container-lowest/80 backdrop-blur-2xl border-r border-white/5">
+<div class="flex items-center gap-4 px-3 mb-8 overflow-hidden whitespace-nowrap">
+<div class="w-8 h-8 shrink-0 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="font-headline-md text-headline-md text-primary leading-tight">TrendSense</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Creator Studio</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Active Tab: Insights -->
+<a class="flex items-center gap-4 bg-primary/10 text-primary rounded-xl px-3 py-3 overflow-hidden whitespace-nowrap scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Insights</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="home_max" style="font-variation-settings: 'FILL' 0;">home_max</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Home</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="trending_up" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Trends</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="folder_open" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Library</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="analytics" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-4 border-t border-white/5">
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="help_outline" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-3 py-3 rounded-xl hover:bg-on-surface-variant/5 hover:text-on-surface transition-all duration-200 overflow-hidden whitespace-nowrap" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="person" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-20 pt-16 md:pt-24 min-h-screen flex flex-col items-center justify-start px-container-padding pb-24 transition-all duration-300" id="mainContent">
+<!-- Trending Potential Score Section -->
+<section class="w-full max-w-4xl flex flex-col items-center justify-center mt-12 mb-20 relative">
+<!-- Decorative subtle ambient glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<div class="text-center space-y-6 relative z-10 glass-panel rounded-[40px] p-16 score-glow border border-white/5">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high/50 border border-white/10 mb-4">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Current Analysis</span>
+</div>
+<h1 class="font-display-lg text-[120px] leading-none text-on-surface tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+                    82<span class="text-[60px] text-on-surface-variant ml-2">%</span>
+</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant font-normal">Trending Potential</p>
+<p class="font-body-md text-body-md text-tertiary max-w-md mx-auto mt-4 leading-relaxed">
+                    Based on recent audience engagement velocity and emerging aesthetic patterns in your niche.
+                </p>
+</div>
+</section>
+<!-- Key Insights Section -->
+<section class="w-full max-w-6xl mt-12">
+<div class="flex items-center justify-between mb-8 px-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Key Insights</h2>
+<button class="font-label-sm text-label-sm text-primary hover:text-inverse-primary transition-colors flex items-center gap-1">
+                    View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Insight Card 1 -->
+<article class="glass-panel rounded-2xl p-8 flex flex-col h-full hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 group-hover:bg-primary/10 transition-colors duration-500"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">movie</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Format Shift</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Short-form vertical content is showing a 40% higher retention rate in your specific demographic over the last 72 hours.</p>
+<div class="mt-auto">
+<span class="inline-block px-3 py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm">High Impact</span>
+</div>
+</article>
+<!-- Insight Card 2 -->
+<article class="glass-panel rounded-2xl p-8 flex flex-col h-full hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -z-10 group-hover:bg-secondary/10 transition-colors duration-500"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">palette</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Color Palette</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Muted, low-contrast aesthetics are outperforming high-saturation visuals across major platforms this week.</p>
+<div class="mt-auto">
+<span class="inline-block px-3 py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm">Medium Impact</span>
+</div>
+</article>
+<!-- Insight Card 3 -->
+<article class="glass-panel rounded-2xl p-8 flex flex-col h-full hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-bl-full -z-10 group-hover:bg-tertiary/10 transition-colors duration-500"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center mb-6 text-tertiary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">schedule</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Timing Optimizer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Posting windows between 7 PM and 9 PM EST are currently yielding maximum initial engagement velocity.</p>
+<div class="mt-auto">
+<span class="inline-block px-3 py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm">Actionable</span>
+</div>
+</article>
+</div>
+</section>
+</main>
+<script>
+        // Simple script to handle side nav expansion class toggling if needed for more complex interactions,
+        // though CSS hover handles the basics.
+        const sideNav = document.querySelector('aside');
+        const mainContent = document.getElementById('mainContent');
+        const topNav = document.getElementById('topNav');
+
+        // Example: Subtle parallax on scroll for the main score
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const scoreSection = document.querySelector('.score-glow').parentElement;
+            if (scrollY < 500 && scoreSection) {
+                scoreSection.style.transform = `translateY(${scrollY * 0.1}px)`;
+                scoreSection.style.opacity = 1 - (scrollY * 0.002);
+            }
+        });
+    </script>
+</body></html>
