@@ -16,8 +16,9 @@ import joblib
 import pandas as pd
 
 from src import config
-from src.features import SCHEMA_VERSION
+from src.features import LeakageError, SCHEMA_VERSION
 from src.features.bundle import save_bundle
+from src.features.clean import RowError
 from src.modeling.train import InsufficientDataError, run_training
 from src.store import db, manifest
 from src.store.loader import loader
@@ -57,6 +58,20 @@ def _run_job(job_id: str, csv_bytes: bytes) -> None:
         db.insert_row_errors(job_id, e.row_errors)
         db.mark_failed(job_id, e.reason, rows_processed=e.rows_processed, rows_failed=e.rows_failed)
         logger.info("job %s failed: %s", job_id, e.reason)
+        return
+    except LeakageError as e:
+        # A denied column (an outcome variable that would leak the label, or
+        # simply doesn't exist at inference time — docs/02-trd.md §6.4) was
+        # present in the uploaded CSV. This is an expected, well-understood
+        # rejection, not a crash — surface the real reason (which columns,
+        # via the row-error mechanism so the UI's disclosure shows it)
+        # instead of falling through to the generic "internal_error" path.
+        job = db.get_job(job_id)
+        rows_total = job["rows_total"] if job else 0
+        db.insert_row_errors(job_id, [RowError(row_index=-1, reason="denylisted_columns_present",
+                                                  raw_excerpt=str(e))])
+        db.mark_failed(job_id, "denylisted_columns_present", rows_processed=0, rows_failed=rows_total)
+        logger.info("job %s rejected: %s", job_id, e)
         return
     except Exception:
         logger.exception("job %s crashed", job_id)

@@ -479,16 +479,23 @@
 
   function onTrainFailed(s) {
     $("#btn-train").disabled = false;
-    banner("bad", `Training failed: ${s.reason || "unknown"}. ${s.rows_processed} rows processed, ${s.rows_failed} failed.`);
+    if (s.reason === "denylisted_columns_present") {
+      const detail = s.row_error_sample && s.row_error_sample[0] ? s.row_error_sample[0].raw_excerpt : "";
+      banner("bad", `Training rejected: this CSV contains columns that would leak the answer or don't exist for a brand-new upload (e.g. view counts, ratings). ${detail}`);
+    } else {
+      banner("bad", `Training failed: ${s.reason || "unknown"}. ${s.rows_processed} rows processed, ${s.rows_failed} failed.`);
+    }
     showRowErrors(s);
   }
 
   function showRowErrors(s) {
     if (s.row_error_sample && s.row_error_sample.length) {
       $("#row-errors").style.display = "block";
-      $("#row-errors-summary").textContent = `▸ ${s.rows_failed} row(s) failed — show reasons`;
+      $("#row-errors-summary").textContent = s.reason === "denylisted_columns_present"
+        ? "▸ show rejected-column detail"
+        : `▸ ${s.rows_failed} row(s) failed — show reasons`;
       $("#row-errors-list").innerHTML = s.row_error_sample.map((e) =>
-        `<li>row ${e.row_index}: ${escapeHtml(e.reason)}${e.raw_excerpt ? ` — <span style="color:var(--text-faint);">${escapeHtml(e.raw_excerpt)}</span>` : ""}</li>`
+        `<li>${e.row_index >= 0 ? `row ${e.row_index}: ` : ""}${escapeHtml(e.reason)}${e.raw_excerpt ? ` — <span style="color:var(--text-faint);">${escapeHtml(e.raw_excerpt)}</span>` : ""}</li>`
       ).join("");
     }
   }

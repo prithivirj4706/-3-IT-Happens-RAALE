@@ -92,6 +92,27 @@ def test_h6_malformed_rows_counted_not_silently_dropped(client):
     assert len(final["row_error_sample"]) > 0
 
 
+# --- a CSV carrying outcome/leakage columns (e.g. a raw, unprocessed source
+# export with popularity/vote_average/vote_count) must fail cleanly with a
+# specific, actionable reason — not fall through to a generic "internal_error" ---
+def test_denylisted_columns_in_upload_fails_cleanly_not_as_internal_error(client):
+    import pandas as pd
+    df = pd.read_csv(FIXTURES / "train_medium.csv")
+    df["popularity"] = 1.0
+    df["vote_average"] = 5.0
+    content = df.to_csv(index=False).encode()
+
+    resp = client.post("/train", files={"file": ("poisoned.csv", content, "text/csv")})
+    assert resp.status_code == 202
+    final = _wait_for_terminal(client, resp.json()["job_id"])
+
+    assert final["status"] == "failed"
+    assert final["reason"] == "denylisted_columns_present"
+    assert final["reason"] != "internal_error"
+    assert len(final["row_error_sample"]) > 0
+    assert "popularity" in final["row_error_sample"][0]["raw_excerpt"]
+
+
 # --- H7: single-class label ---
 def test_h7_single_class_label_fails_cleanly(client):
     content = (FIXTURES / "single_class.csv").read_bytes()
